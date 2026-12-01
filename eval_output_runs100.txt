@@ -1,0 +1,43 @@
+
+=== Prompt v1  (1000 case-runs) ===
+Tier agreement:            50.0%
+Critical false negatives:  0/200 = 0.0%   (of which NOT routed to human review: 0)
+Under-triage / over-triage: 20.0% / 30.0%
+Failed-safe results:       0   cases needing a re-prompt: 47   human-review rate: 41.5%
+Avg tokens / case:         75   Avg cost / case: $0.000439   Total: $0.439255
+Confusion (rows=gold, cols=pred):
+                 Low   Medium     High Critical
+  Low            200      200        0        0
+  Medium         100        0      100        0
+  High           100        0      100        0
+  Critical         0        0        0      200
+Reliability (provider calls incl. failures):
+  orca-primary   calls=1200 transient_failures=172 tokens(in/out)=55434/18120  cost=$0.438102
+  orca-fallback  calls=23   transient_failures=1   tokens(in/out)=1166/380  cost=$0.001153
+  Fallback served 22/1000 case-runs; fallback = 0.3% of spend; same tokens at primary rates would cost $0.447300 (actual $0.439255)
+
+=== Prompt v2  (1000 case-runs) ===
+Tier agreement:            50.0%
+Critical false negatives:  0/200 = 0.0%   (of which NOT routed to human review: 0)
+Under-triage / over-triage: 20.0% / 30.0%
+Failed-safe results:       0   cases needing a re-prompt: 47   human-review rate: 41.5%
+Avg tokens / case:         194   Avg cost / case: $0.000789   Total: $0.788990
+Confusion (rows=gold, cols=pred):
+                 Low   Medium     High Critical
+  Low            200      200        0        0
+  Medium         100        0      100        0
+  High           100        0      100        0
+  Critical         0        0        0      200
+Reliability (provider calls incl. failures):
+  orca-primary   calls=1200 transient_failures=172 tokens(in/out)=171598/18120  cost=$0.786594
+  orca-fallback  calls=23   transient_failures=1   tokens(in/out)=3652/380  cost=$0.002396
+  Fallback served 22/1000 case-runs; fallback = 0.3% of spend; same tokens at primary rates would cost $0.803250 (actual $0.788990)
+
+=== Regression: v1 -> v2 ===
+Tier agreement:        +0.0%
+Critical FN rate:      +0.0% (+0 cases)
+Avg cost / case:       +0.000350 USD
+Critical false-negatives did not regress.
+
+Note: the Appendix B fake provider ignores prompt content, so v1/v2 differ in tokens/cost only;
+tier predictions come from its keyword rules. See README.

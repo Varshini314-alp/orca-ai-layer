@@ -1,0 +1,41 @@
+
+=== Prompt v1  (10 case-runs) ===
+Tier agreement:            50.0%
+Critical false negatives:  0/2 = 0.0%   (of which NOT routed to human review: 0)
+Under-triage / over-triage: 20.0% / 30.0%
+Failed-safe results:       0   cases needing a re-prompt: 2   human-review rate: 40.0%
+Avg tokens / case:         87   Avg cost / case: $0.000502   Total: $0.005022
+Confusion (rows=gold, cols=pred):
+                 Low   Medium     High Critical
+  Low              2        2        0        0
+  Medium           1        0        1        0
+  High             1        0        1        0
+  Critical         0        0        0        2
+Reliability (provider calls incl. failures):
+  orca-primary   calls=14   transient_failures=2   tokens(in/out)=674/200  cost=$0.005022
+  Fallback served 0/10 case-runs; fallback = 0.0% of spend; same tokens at primary rates would cost $0.005022 (actual $0.005022)
+
+=== Prompt v2  (10 case-runs) ===
+Tier agreement:            50.0%
+Critical false negatives:  0/2 = 0.0%   (of which NOT routed to human review: 0)
+Under-triage / over-triage: 20.0% / 30.0%
+Failed-safe results:       0   cases needing a re-prompt: 2   human-review rate: 40.0%
+Avg tokens / case:         223   Avg cost / case: $0.000909   Total: $0.009090
+Confusion (rows=gold, cols=pred):
+                 Low   Medium     High Critical
+  Low              2        2        0        0
+  Medium           1        0        1        0
+  High             1        0        1        0
+  Critical         0        0        0        2
+Reliability (provider calls incl. failures):
+  orca-primary   calls=14   transient_failures=2   tokens(in/out)=2030/200  cost=$0.009090
+  Fallback served 0/10 case-runs; fallback = 0.0% of spend; same tokens at primary rates would cost $0.009090 (actual $0.009090)
+
+=== Regression: v1 -> v2 ===
+Tier agreement:        +0.0%
+Critical FN rate:      +0.0% (+0 cases)
+Avg cost / case:       +0.000407 USD
+Critical false-negatives did not regress.
+
+Note: the Appendix B fake provider ignores prompt content, so v1/v2 differ in tokens/cost only;
+tier predictions come from its keyword rules. See README.
